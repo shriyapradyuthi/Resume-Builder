@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Resume Editor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Merriweather:wght@400;700&family=Source+Serif+4:wght@400;600;700&display=swap">
+<style id="pg"></style>
+<style>
+:root{--bg:#f3f4f6;--pn:#fff;--tx:#111827;--mu:#6b7280;--bd:#e5e7eb;--in:#f9fafb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0f14;--pn:#151a21;--tx:#e5e7eb;--mu:#9ca3af;--bd:#2a313a;--in:#1d242d}}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font:14px/1.4 Inter,system-ui,sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;gap:8px;align-items:center;padding:8px 14px;background:var(--pn);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+header h1{font-size:15px;margin:0 auto 0 0}#st{color:var(--mu);font-size:12px}
+main{flex:1;display:flex;min-height:0}
+#form{width:440px;max-width:50%;overflow:auto;padding:12px;background:var(--pn);border-right:1px solid var(--bd);box-sizing:border-box}
+#pv{flex:1;overflow:auto;padding:16px}
+@media(max-width:800px){main{flex-direction:column;overflow:auto}#form,#pv{max-width:none;width:auto;overflow:visible;flex:none}}
+.b,.ib{font:inherit;border:1px solid var(--bd);background:var(--in);color:var(--tx);border-radius:7px;padding:6px 11px;cursor:pointer}.b:hover,.ib:hover{border-color:#0f766e}
+.b.p{background:#0f766e;border-color:#0f766e;color:#fff}.b.d.arm{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.ib{padding:2px 8px}
+.sc{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:12px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600}.sh .t{display:flex;gap:6px;align-items:center;font-weight:400;font-size:12px}
+.card{background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:8px}.ch{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;margin-bottom:4px}
+label{display:block;font-size:11px;color:var(--mu);margin-bottom:6px}
+input:not([type=checkbox]):not([type=range]):not([type=color]),textarea,select{display:block;width:100%;box-sizing:border-box;margin-top:2px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--pn);color:var(--tx);font:13px Inter,system-ui,sans-serif}
+textarea{resize:vertical}input[type=range]{width:100%}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.sw{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--pn);box-shadow:0 0 0 1px var(--bd);cursor:pointer;padding:0;margin-right:4px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;max-width:90%;opacity:0;pointer-events:none;transition:.2s;z-index:9}#toast.on{opacity:1}
+/* Resume */
+.pt{width:100%;border-collapse:collapse}.pt td{padding:0;vertical-align:top}.hs{height:0}
+#sheet{--a:#0f766e;--f:Inter;--fs:10pt;--lh:1.4;--sp:16px;--m:18mm;background:#fff;color:#1f2937;width:210mm;min-height:297mm;box-sizing:border-box;padding:var(--m);margin:0 auto;font-family:var(--f);font-size:var(--fs);line-height:var(--lh);box-shadow:0 4px 24px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet h1{font-size:2.4em;line-height:1.15;margin:0;font-weight:700;color:#0b1220;letter-spacing:-.01em}
+.ct{display:flex;flex-wrap:wrap;margin-top:.5em;color:#4b5563;font-size:.92em;padding-bottom:.7em;border-bottom:2px solid var(--a)}
+.ct .c:not(:empty)~.c:not(:empty)::before{content:"|";margin:0 .6em;color:var(--a)}
+.sec{margin-top:var(--sp)}.sec h2{font-size:.88em;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin:0 0 .55em;padding-bottom:.25em;border-bottom:1px solid #e5e7eb;font-weight:700;break-after:avoid}
+.it{margin-bottom:.7em;break-inside:avoid}.it:last-child{margin-bottom:0}
+.row{display:flex;justify-content:space-between;gap:1em;align-items:baseline}.row b{font-weight:600;color:#111827}.dt{color:#6b7280;font-size:.92em;white-space:nowrap}
+.sub{color:#4b5563;font-style:italic}.blk{display:block}.sk{margin-bottom:.2em}.kb{font-weight:600;color:#111827}.kb:not(:empty)::after{content:": "}
+ul.l{margin:.25em 0 0;padding-left:1.15em}ul.l li::marker{color:var(--a)}
+.e{outline:none;border-radius:2px;min-width:1ch}.e:hover{background:#0f766e14}.e:focus{background:#0f766e1f;box-shadow:0 0 0 2px #0f766e40}
+.e:empty::before{content:attr(data-ph);color:#b6bcc6;font-style:italic}
+@media print{:root{padding:0}html,body{height:auto;background:#fff}#app{display:block;height:auto}header,#form,#toast{display:none!important}main{display:block}#pv{padding:0;overflow:visible}#sheet{zoom:1!important;width:auto;min-height:0;padding:0 var(--m);box-shadow:none}.hs{height:var(--m)}.e:hover,.e:focus{background:none;box-shadow:none}.e:empty,li:empty{display:none}}
+</style></head><body>
+<div id="app"><header><h1>📄 Resume Editor</h1><span id="st"></span>
+<button class="b" id="imp">Import PDF / DOCX</button><button class="b p" id="pdf">Download PDF</button><button class="b d" id="rs">Clear all</button>
+<input type="file" id="file" accept=".pdf,.docx" hidden></header>
+<main><section id="form"></section><section id="pv"><div id="sheet"></div></section></main></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='resume-editor-v1';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SEC={summary:'Professional Summary',edu:'Education',skills:'Technical Skills',projects:'Projects',exp:'Internships & Experience',certs:'Certifications',ach:'Achievements & Activities'};
+const FLD={edu:[['school','Institution'],['degree','Degree / major'],['date','Dates'],['detail','Details (GPA, coursework)']],
+skills:[['label','Category'],['items','Skills (comma-separated)']],
+projects:[['name','Project name'],['tech','Technologies'],['date','Dates'],['desc','Bullet points (one per line)',1]],
+exp:[['role','Role'],['org','Organization'],['date','Dates'],['desc','Bullet points (one per line)',1]],
+certs:[['name','Certification'],['issuer','Issuer'],['date','Date']],ach:[['text','Achievement / activity']]};
+const FONTS={'Inter':'Inter,Helvetica,Arial,sans-serif','Lato':'Lato,Helvetica,Arial,sans-serif','Merriweather':'Merriweather,Georgia,serif','Source Serif 4':'"Source Serif 4",Georgia,serif'};
+const blank=k=>Object.fromEntries(FLD[k].map(f=>[f[0],'']));
+const DS={f:'Inter',fs:10,lh:1.4,sp:16,m:18,a:'#0f766e'};
+const D={p:{name:'Alex Morgan',phone:'+91 98765 43210',email:'alex.morgan@email.com',location:'City, Country',linkedin:'linkedin.com/in/alexmorgan',github:'github.com/alexmorgan'},
+summary:'Final-year Computer Science student with hands-on experience building full-stack web applications. Strong foundation in data structures and algorithms, seeking a software engineering role.',
+edu:[{school:'University Name',degree:'B.Tech in Computer Science',date:'2022 – 2026',detail:'CGPA: 8.7/10 · Relevant coursework: Algorithms, Databases, Operating Systems'}],
+skills:[{label:'Languages',items:'Python, Java, JavaScript, SQL'},{label:'Frameworks',items:'React, Node.js, Flask'}],
+projects:[{name:'Campus Events App',tech:'React, Node.js, MongoDB',date:'2025',desc:'Built a web app used by 500+ students to discover and register for events.\nReduced page load time by 40% through caching and lazy loading.'}],
+exp:[{role:'Software Intern',org:'Company Name',date:'Jun 2025 – Aug 2025',desc:'Developed REST APIs serving 10k+ daily requests.\nWrote unit tests that raised coverage from 55% to 85%.'}],
+certs:[{name:'Cloud Practitioner',issuer:'AWS',date:'2025'}],
+ach:[{text:'Finalist, National Hackathon 2025'},{text:'Technical lead, University coding club'}],
+s:DS,order:Object.keys(SEC),hide:{}};
+const EMPTY=()=>({p:{name:'',phone:'',email:'',location:'',linkedin:'',github:''},summary:'',edu:[],skills:[],projects:[],exp:[],certs:[],ach:[],s:S.s,order:S.order,hide:{}});
+let S=structuredClone(D);
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o){S={...S,...o,p:{...D.p,...o.p},s:{...DS,...o.s},hide:o.hide||{}};Object.keys(SEC).forEach(k=>{if(!S.order.includes(k))S.order.push(k);if(!S[k])S[k]=k=='summary'?'':[]})}}catch{}
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+const set=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],S)[l]=v};
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+let tm;const save=()=>{clearTimeout(tm);$('#st').textContent='Saving…';tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#st').textContent='Saved ✓'}catch{$('#st').textContent='Browser storage unavailable'}},300)};
+let tt;const toast=(m,ms=3500)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)};
+/* ---------- preview ---------- */
+const ed=(p,ph,c='')=>`<span class="e ${c}" contenteditable data-path="${p}" data-ph="${ph}">${esc(get(p))}</span>`;
+const lines=(p,ph)=>`<ul class="l e" contenteditable data-path="${p}" data-kind="l" data-ph="${ph}">${(get(p)||'').split('\n').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const R={
+edu:i=>`<div class="it"><div class="row"><b>${ed(`edu.${i}.school`,'Institution')}</b>${ed(`edu.${i}.date`,'Dates','dt')}</div><div class="sub">${ed(`edu.${i}.degree`,'Degree')}</div>${ed(`edu.${i}.detail`,'Details','blk')}</div>`,
+skills:i=>`<div class="sk">${ed(`skills.${i}.label`,'Category','kb')}${ed(`skills.${i}.items`,'Skills')}</div>`,
+projects:i=>`<div class="it"><div class="row"><b>${ed(`projects.${i}.name`,'Project')}</b>${ed(`projects.${i}.date`,'Dates','dt')}</div><div class="sub">${ed(`projects.${i}.tech`,'Technologies')}</div>${lines(`projects.${i}.desc`,'Details')}</div>`,
+exp:i=>`<div class="it"><div class="row"><b>${ed(`exp.${i}.role`,'Role')}</b>${ed(`exp.${i}.date`,'Dates','dt')}</div><div class="sub">${ed(`exp.${i}.org`,'Organization')}</div>${lines(`exp.${i}.desc`,'Details')}</div>`,
+certs:i=>`<div class="row it"><span><b>${ed(`certs.${i}.name`,'Certification')}</b>${S.certs[i].issuer?' — ':''}${ed(`certs.${i}.issuer`,'Issuer')}</span>${ed(`certs.${i}.date`,'Date','dt')}</div>`};
+function renderPreview(){
+ const b=k=>k=='summary'?ed('summary','Write a short professional summary','blk'):k=='ach'?`<ul class="l">${S.ach.map((_,i)=>`<li>${ed(`ach.${i}.text`,'Achievement')}</li>`).join('')}</ul>`:S[k].map((_,i)=>R[k](i)).join('');
+ const body=`<h1>${ed('p.name','Your Name')}</h1><div class="ct">${[['phone','Phone'],['email','Email'],['location','Location'],['linkedin','LinkedIn'],['github','GitHub']].map(([k,h])=>ed('p.'+k,h,'c')).join('')}</div>`+
+ S.order.filter(k=>!S.hide[k]&&(k=='summary'||S[k].length)).map(k=>`<section class="sec"><h2>${SEC[k]}</h2>${b(k)}</section>`).join('');
+ $('#sheet').innerHTML=`<table class="pt"><thead><tr><td class="hs"></td></tr></thead><tbody><tr><td>${body}</td></tr></tbody><tfoot><tr><td class="hs"></td></tr></tfoot></table>`;
+}
+function applyStyle(){const s=S.s,st=$('#sheet').style;st.setProperty('--f',FONTS[s.f]);st.setProperty('--fs',s.fs+'pt');st.setProperty('--lh',s.lh);st.setProperty('--sp',s.sp+'px');st.setProperty('--m',s.m+'mm');st.setProperty('--a',s.a);$('#pg').textContent=`@page{size:A4;margin:0}`;fit()}
+const fit=()=>{$('#sheet').style.zoom=Math.min(1,($('#pv').clientWidth-32)/794)};addEventListener('resize',fit);
+/* ---------- form ---------- */
+const fld=(p,l,a)=>`<label>${l}${a?`<textarea rows="4" data-path="${p}">${esc(get(p))}</textarea>`:`<input data-path="${p}" value="${esc(get(p))}">`}</label>`;
+const btn=(a,k,i,d,t,ti)=>`<button class="ib" title="${ti}" data-a="${a}" data-k="${k}" data-i="${i}" data-d="${d}">${t}</button>`;
+const rng=(k,l,min,max,st)=>`<label>${l}: <span data-o="${k}">${S.s[k]}</span><input type="range" data-s="${k}" min="${min}" max="${max}" step="${st}" value="${S.s[k]}"></label>`;
+function renderForm(){
+ const des=`<div class="sc"><div class="sh">Design</div><label>Font<select data-s="f">${Object.keys(FONTS).map(f=>`<option ${f==S.s.f?'selected':''}>${f}</option>`).join('')}</select></label>
+ <div class="g2">${rng('fs','Font size (pt)',8.5,12,.5)}${rng('lh','Line spacing',1.15,1.8,.05)}${rng('sp','Section spacing (px)',6,36,1)}${rng('m','Margins (mm)',8,28,1)}</div>
+ <label>Accent colour</label><div style="display:flex;align-items:center;gap:4px">${['#0f766e','#1d4ed8','#7c3aed','#be123c','#b45309','#334155'].map(c=>`<button class="sw" style="background:${c}" data-a="acc" data-v="${c}" title="${c}"></button>`).join('')}<input type="color" data-s="a" value="${S.s.a}" style="width:34px;height:26px;padding:0;border:0;background:none"></div></div>`;
+ const per=`<div class="sc"><div class="sh">Personal information</div><div class="g2">${fld('p.name','Full name')}${fld('p.phone','Phone')}${fld('p.email','Email')}${fld('p.location','Location')}${fld('p.linkedin','LinkedIn')}${fld('p.github','GitHub')}</div></div>`;
+ const sec=k=>`<div class="sc"><div class="sh"><span>${SEC[k]}</span><span class="t"><label style="margin:0"><input type="checkbox" data-a="vis" data-k="${k}" ${S.hide[k]?'':'checked'}> Show</label>${btn('smv',k,0,-1,'↑','Move section up')}${btn('smv',k,0,1,'↓','Move section down')}</span></div>`+
+ (k=='summary'?fld('summary','Summary',1):S[k].map((e,j)=>`<div class="card"><div class="ch"><b>#${j+1}</b><span>${btn('mv',k,j,-1,'↑','Move up')} ${btn('mv',k,j,1,'↓','Move down')} ${btn('del',k,j,0,'✕','Delete')}</span></div>${FLD[k].map(f=>fld(`${k}.${j}.${f[0]}`,f[1],f[2])).join('')}</div>`).join('')+`<button class="b" data-a="add" data-k="${k}">+ Add entry</button>`)+'</div>';
+ $('#form').innerHTML=des+per+S.order.map(sec).join('');
+}
+const refresh=()=>{const y=$('#form').scrollTop;renderForm();renderPreview();applyStyle();save();$('#form').scrollTop=y};
+$('#form').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k}=b.dataset,i=+b.dataset.i,d=+b.dataset.d;
+ if(a=='add')S[k].push(blank(k));else if(a=='del')S[k].splice(i,1);else if(a=='mv')mv(S[k],i,d);else if(a=='smv')mv(S.order,S.order.indexOf(k),d);else if(a=='vis')S.hide[k]=!b.checked;else if(a=='acc')S.s.a=b.dataset.v;else return;refresh()});
+$('#form').addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.path){set(t.dataset.path,t.value);renderPreview();save()}
+ else if(t.dataset.s){const k=t.dataset.s;S.s[k]=t.type=='range'?+t.value:t.value;const o=$(`[data-o="${k}"]`);if(o)o.textContent=S.s[k];applyStyle();save()}});
+/* ---------- direct editing in preview ---------- */
+const pv=$('#sheet');
+pv.addEventListener('input',e=>{const el=e.target.closest('[data-path]');if(!el)return;const v=el.dataset.kind=='l'?[...el.children].map(c=>c.textContent).join('\n'):el.textContent;set(el.dataset.path,v);const f=$('#form').querySelector(`[data-path="${el.dataset.path}"]`);if(f)f.value=v;save()});
+pv.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.target.closest('ul'))e.preventDefault()});
+pv.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s*\n\s*/g,e.target.closest('ul')?'\n':' '))});
+/* ---------- export / clear ---------- */
+$('#pdf').onclick=()=>{toast('In the print dialog choose “Save as PDF”, paper A4, and margins “None” or “Default”.',6000);setTimeout(()=>{try{print()}catch{toast('Printing is blocked here — open the page in its own tab and try again.')}},400)};
+let arm=0;$('#rs').onclick=function(){if(!arm){arm=1;this.textContent='Click again to confirm';this.classList.add('arm');setTimeout(()=>{arm=0;this.textContent='Clear all';this.classList.remove('arm')},4000)}else{arm=0;this.textContent='Clear all';this.classList.remove('arm');S=EMPTY();refresh();toast('Resume cleared (design settings kept).')}};
+/* ---------- import ---------- */
+const ld=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.append(s)});
+const CJ='https://cdnjs.cloudflare.com/ajax/libs/';
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast('Reading '+f.name+'…');
+ try{let t='';const buf=await f.arrayBuffer();
+  if(/\.docx$/i.test(f.name)){if(!window.mammoth)await ld(CJ+'mammoth/1.6.0/mammoth.browser.min.js');t=(await mammoth.extractRawText({arrayBuffer:buf})).value}
+  else if(/\.pdf$/i.test(f.name)){if(!window.pdfjsLib){await ld(CJ+'pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=CJ+'pdf.js/3.11.174/pdf.worker.min.js'}
+   const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+   for(let n=1;n<=pdf.numPages;n++){const c=await(await pdf.getPage(n)).getTextContent(),rows={};c.items.forEach(it=>{const y=Math.round(it.transform[5]/3);(rows[y]??=[]).push(it)});
+    t+=Object.keys(rows).sort((a,b)=>b-a).map(y=>rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ')).join('\n')+'\n'}}
+  else throw 0;
+  if(t.trim().length<20)throw 0;importText(t);toast('Imported. Please review every field — automatic extraction is approximate.',6000)}
+ catch(err){toast('Could not read that file (scanned PDFs have no text). Nothing was changed.',5000)}};
+const MON='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?\\s*';
+const DR=new RegExp(`(?:${MON})?(?:19|20)\\d\\d(?:\\s*(?:-|–|—|to)\\s*(?:Present|Current|(?:${MON})?(?:19|20)\\d\\d))?`,'i');
+const BU=/^[•▪◦●■\-–*·]\s*/,TR=/^[\s|,–—-]+|[\s|,–—-]+$/g;
+const dt=l=>{const m=l.match(DR);return m?[l.replace(m[0],'').replace(TR,''),m[0].trim()]:[l,'']};
+const hd=c=>{let d='';const h=c.h.map(l=>{if(d)return l;const[x,y]=dt(l);d=y;return x}).filter(Boolean);return[h,d]};
+function ents(L,mk){const o=[];let c=null;for(const l of L){if(BU.test(l)){c??={h:[],b:[]};c.b.push(l.replace(BU,''));continue}
+ if(!c||c.b.length||c.h.length>=2){if(c)o.push(mk(c));c={h:[],b:[]}}c.h.push(l)}if(c)o.push(mk(c));return o}
+const H=[['summary',/^(professional |career )?(summary|objective|profile)|^about/i],['edu',/^education/i],['skills',/^(technical )?skills/i],['projects',/^(academic |personal )?projects/i],['exp',/^(work |professional )?(experience|internships?)/i],['certs',/^certif/i],['ach',/^(achievements|awards|extracurricular|activities|honou?rs)/i]];
+function importText(t){
+ const L=t.split(/\r?\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean),a=L.join(' '),sec={head:[]};let cur='head';
+ for(const l of L){const k=l.length<45&&H.find(([,r])=>r.test(l.replace(/[:|]/g,'').trim()));if(k){cur=k[0];sec[cur]??=[]}else(sec[cur]??=[]).push(l)}
+ const h=sec.head,hj=h.join(' '),m=(s,r)=>(s.match(r)||[''])[0].trim();
+ const loc=h.slice(1).join(' | ').split(/\s*[|•·]\s*/).find(x=>x&&!/@|\d{5,}|https?:|linkedin|github|www\./i.test(x)&&x.length<40)||'';
+ const mk=(k,f)=>ents(sec[k]||[],c=>{const[x,date]=hd(c);return f(x,date,c)});
+ S.p={name:/@|\d{5,}/.test(h[0]||'')?'':h[0]||'',phone:m(hj,/\+?\d[\d\s().-]{8,}\d/),email:m(hj,/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/),location:loc,linkedin:m(a,/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/[^\s|,]+/i),github:m(a,/(?:https?:\/\/)?(?:www\.)?github\.com\/[^\s|,]+/i)};
+ S.summary=(sec.summary||[]).join(' ');
+ S.edu=mk('edu',(x,date,c)=>({school:x[0]||'',degree:x[1]||'',date,detail:c.b.join(' · ')}));
+ S.projects=mk('projects',(x,date,c)=>({name:x[0]||'',tech:x[1]||'',date,desc:c.b.join('\n')}));
+ S.exp=mk('exp',(x,date,c)=>({role:x[0]||'',org:x[1]||'',date,desc:c.b.join('\n')}));
+ S.skills=(sec.skills||[]).map(l=>{l=l.replace(BU,'');const i=l.indexOf(':');return i>0&&i<40?{label:l.slice(0,i).trim(),items:l.slice(i+1).trim()}:{label:'',items:l}});
+ S.certs=(sec.certs||[]).map(l=>{const[x,date]=dt(l.replace(BU,''));const[n,...r]=x.split(/\s+[-–|]\s+/);return{name:n,issuer:r.join(', '),date}});
+ S.ach=(sec.ach||[]).map(l=>({text:l.replace(BU,'')}));
+ S.hide={};refresh()}
+refresh();
+</script></body></html>
